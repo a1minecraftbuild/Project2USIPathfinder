@@ -22,28 +22,43 @@ class Graph:
         self.closed_edges: Set[frozenset] = set()
 
     def add_node(self, node: Node) -> None:
-        # TODO
-        raise NotImplementedError
+        self.adjacency.setdefault(node, [])
 
     def add_edge(self, a: Node, b: Node, weight: float) -> None:
         """Add an undirected edge in both directions."""
-        # TODO
-        raise NotImplementedError
+        if weight < 0:
+            raise ValueError("Edge weights cannot be negative.")
+
+        self.add_node(a)
+        self.add_node(b)
+
+        self.adjacency[a] = [
+            (neighbor, w) for neighbor, w in self.adjacency[a]
+            if neighbor != b
+        ]
+        self.adjacency[b] = [
+            (neighbor, w) for neighbor, w in self.adjacency[b]
+            if neighbor != a
+        ]
+
+        self.adjacency[a].append((b, weight))
+        self.adjacency[b].append((a, weight))
 
     def close_edge(self, a: Node, b: Node) -> None:
         """Mark the edge between a and b as closed (does not remove it from adjacency)."""
-        # TODO
-        raise NotImplementedError
+        self.closed_edges.add(frozenset((a, b)))
 
     def reopen_edge(self, a: Node, b: Node) -> None:
         """Reopen the connection between a and b."""
-        # TODO
-        raise NotImplementedError
+        self.closed_edges.discard(frozenset((a, b)))
 
     def neighbors(self, node: Node) -> List[Tuple[Node, float]]:
         """Return (neighbor, weight) pairs for edges that are currently open."""
-        # TODO
-        raise NotImplementedError
+        return [
+            (neighbor, weight)
+            for neighbor, weight in self.adjacency.get(node, [])
+            if frozenset((node, neighbor)) not in self.closed_edges
+        ]
 
 
 def dijkstra(graph: Graph, start: Node, end: Node) -> Optional[Tuple[float, List[Node]]]:
