@@ -69,9 +69,47 @@ def dijkstra(graph: Graph, start: Node, end: Node) -> Optional[Tuple[float, List
     distance that no longer matches the current best-known distance
     for that node.
     """
-    # TODO
-    raise NotImplementedError
+    if start not in graph.adjacency or end not in graph.adjacency:
+        return None
 
+    distances = {start: 0}
+    previous = {}
+    priority_queue = [(0, start)]
+
+    while priority_queue:
+        current_distance, current_node = heapq.heappop(priority_queue)
+
+        if current_distance != distances[current_node]:
+            continue
+
+        if current_node == end:
+            break
+
+        for neighbor, weight in graph.neighbors(current_node):
+            new_distance = current_distance + weight
+
+            if neighbor not in distances or new_distance < distances[neighbor]:
+                distances[neighbor] = new_distance
+                previous[neighbor] = current_node
+                heapq.heappush(
+                    priority_queue,
+                    (new_distance, neighbor)
+                )
+
+    if end not in distances:
+        return None
+
+    path = []
+    current_node = end
+
+    while current_node != start:
+        path.append(current_node)
+        current_node = previous[current_node]
+
+    path.append(start)
+    path.reverse()
+
+    return distances[end], path
 
 def campus_route(map_graph: Graph, src: Node, dest: Node) -> Optional[Tuple[float, List[Node]]]:
     """
@@ -79,5 +117,4 @@ def campus_route(map_graph: Graph, src: Node, dest: Node) -> Optional[Tuple[floa
     the current state of `map_graph` (including any active closures),
     return the shortest route from `src` to `dest`.
     """
-    # TODO
-    raise NotImplementedError
+    return dijkstra(map_graph, src, dest)
