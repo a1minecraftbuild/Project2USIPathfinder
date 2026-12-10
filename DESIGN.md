@@ -1,6 +1,5 @@
 
 # Campus Routing Program Design
-
 ## 1. Graph Diagram
 This diagram shows the campus waypoints and connections.
 Each number shows the travel time in minutes.
@@ -94,7 +93,7 @@ The student's location is updated after reaching the destination.
 If a route cannot be found because of closed connections, the simulation reports that the destination is unreachable.
 The simulation uses the current closure state for each route request, allowing closures to affect later travel.
 
-## 9. Program Components
+## 8. Program Components
 The program is divided into three main components.
 
 ### CampusMap.py
